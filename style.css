@@ -1,0 +1,481 @@
+/* ==========================================================================
+   To-Do List — Stylesheet
+   Palette (high contrast, calm editorial aesthetic):
+     Background : #f7f5f0 (warm paper)
+     Card       : #fffdf9 (crisp off-white)
+     Ink        : #14213d (deep slate navy — 14.66:1 on #f7f5f0)
+     Accent     : #1f5e5b (deep sage teal — 7.1+:1 on #fffdf9)
+     Danger     : #9c3d28 (terracotta — 6.19+:1 on #fffdf9)
+   ========================================================================== */
+
+:root {
+  --color-bg: #f7f5f0;
+  --color-card: #fffdf9;
+  --color-ink: #14213d;
+  --color-muted: #4b5568;
+  --color-accent: #1f5e5b;
+  --color-accent-dark: #164442;
+  --color-danger: #9c3d28;
+  --color-border: rgba(20, 33, 61, 0.16);
+  --color-surface-soft: rgba(20, 33, 61, 0.045);
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --max-width: 42rem;
+  --radius: 0.85rem;
+  --tap-min: 2.75rem; /* 44px minimum touch target */
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Keep footer pinned gracefully at bottom on short lists */
+main {
+  flex: 1;
+  width: 100%;
+}
+
+/* Visually hidden helper for screen-reader labels/headings */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0.6rem 1.15rem;
+  background-color: var(--color-ink);
+  color: var(--color-card);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.45rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Clear, visible keyboard focus ring on all interactive controls */
+:focus-visible {
+  outline: 0.1875rem solid var(--color-accent);
+  outline-offset: 0.18rem;
+  border-radius: 0.3rem;
+}
+
+/* ---------- Layout Container ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  padding-block: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 3vw, 1.75rem);
+  text-align: center;
+}
+
+.header-inner h1 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+/* ---------- Main To-Do Card ---------- */
+.todo-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  box-shadow: 0 10px 28px rgba(20, 33, 61, 0.06);
+}
+
+/* Non-blocking storage status notice */
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--color-danger);
+  border-radius: 0.5rem;
+  background-color: rgba(156, 61, 40, 0.06);
+  color: var(--color-danger);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ---------- Form ---------- */
+.task-form {
+  margin-bottom: 1.35rem;
+}
+
+.input-label {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.task-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.85;
+}
+
+.task-input:hover {
+  border-color: var(--color-ink);
+}
+
+.task-input:focus {
+  background-color: var(--color-card);
+  border-color: var(--color-accent);
+}
+
+.error-msg {
+  margin: 0.45rem 0 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 0.6rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-card);
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-dark);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-border);
+  font-weight: 600;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: rgba(156, 61, 40, 0.08);
+  border-color: var(--color-danger);
+}
+
+.btn-ghost:disabled {
+  color: var(--color-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Toolbar: Counter + Filters ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.counter {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.filters {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--color-surface-soft);
+}
+
+.filter-btn.is-active {
+  background-color: var(--color-ink);
+  color: var(--color-card);
+}
+
+/* ---------- Task List ---------- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* Complete / Undo toggle button */
+.toggle-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  color: var(--color-accent);
+  transition: background-color 0.18s ease;
+}
+
+.toggle-btn:hover {
+  background-color: var(--color-surface-soft);
+}
+
+.toggle-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.task-item.is-done .toggle-circle {
+  background-color: var(--color-accent);
+  color: var(--color-card);
+}
+
+/* Task text wraps gracefully even for very long unbroken strings */
+.task-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-item.is-done .task-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--color-muted);
+}
+
+/* Delete button */
+.delete-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 0.4rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-danger);
+  background-color: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.delete-btn:hover {
+  background-color: rgba(156, 61, 40, 0.08);
+  border-color: var(--color-danger);
+}
+
+.delete-btn:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* Empty State Message */
+.empty-message {
+  margin: 0;
+  padding: 2.25rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+/* Card Footer */
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Site Footer ---------- */
+.site-footer {
+  padding-block: 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: 0.25rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Responsive (mobile below 600px) ---------- */
+@media (max-width: 599px) {
+  .container {
+    padding-inline: 0.9rem;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row .btn-primary {
+    width: 100%;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-footer .btn-ghost {
+    width: 100%;
+  }
+
+  .delete-btn {
+    padding-inline: 0.55rem;
+  }
+}
